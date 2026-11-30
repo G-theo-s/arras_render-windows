@@ -40,7 +40,7 @@ target_link_libraries(${CmdName}
         ${IMATHHALF}
         JPEG::JPEG
         OpenImageIO::OpenImageIO
-        pthread
+        $<$<NOT:$<PLATFORM_ID:Windows>>:pthread>
         Qt5::Core
         Qt5::Gui
         Qt5::Widgets

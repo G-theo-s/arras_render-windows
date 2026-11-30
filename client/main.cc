@@ -352,8 +352,12 @@ getSessionDefinition(const std::string& sessionName,
                             std::istreambuf_iterator<char>());
             envCtx["packaging_system"] = "bash"s;
             envCtx["script"] = content;
-        } else if (cmdOpts["current-env"].as<bool>()) {
-            // use the current environment of the launching process
+        } else if (cmdOpts["current-env"].as<bool>() ||
+                   (cmdOpts["rez-packages"].as<std::string>().empty() &&
+                    !std::getenv("REZ_MOONBASE_PROXIES_VERSION"))) {
+            // use the current environment of the launching process, which is
+            // also the only option when there is no rez environment to infer
+            // the computation packages from
             envCtx["packaging_system"] = "current-environment";
         } else {
             // build a new rez environment from our current rez environment
